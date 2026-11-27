@@ -1,0 +1,78 @@
+{
+  "dataset": "German Credit",
+  "target": "Creditability",
+  "target_positive_class": 1,
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_rows": 800,
+    "test_rows": 200
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "selection_metric": "mean ROC-AUC on training folds"
+  },
+  "selected_model_by_cv": "VotingClassifier (RF + GB + Logistic Regression)",
+  "contract_model": "VotingClassifier (RF + GB + Logistic Regression)",
+  "contract_model_metrics": {
+    "roc_auc": 0.8408333333333334,
+    "accuracy": 0.795,
+    "precision": 0.8461538461538461,
+    "recall": 0.8642857142857143,
+    "f1": 0.8551236749116607
+  },
+  "experiments": [
+    {
+      "model_name": "Logistic Regression",
+      "cv_roc_auc_mean": 0.7694940476190476,
+      "cv_roc_auc_std": 0.04006325078405109,
+      "test_metrics": {
+        "roc_auc": 0.8298809523809524,
+        "accuracy": 0.735,
+        "precision": 0.8717948717948718,
+        "recall": 0.7285714285714285,
+        "f1": 0.7937743190661478
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "cv_roc_auc_mean": 0.7767113095238095,
+      "cv_roc_auc_std": 0.03391882071928021,
+      "test_metrics": {
+        "roc_auc": 0.8304761904761905,
+        "accuracy": 0.77,
+        "precision": 0.8263888888888888,
+        "recall": 0.85,
+        "f1": 0.8380281690140845
+      }
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "cv_roc_auc_mean": 0.7668526785714286,
+      "cv_roc_auc_std": 0.034671860621686736,
+      "test_metrics": {
+        "roc_auc": 0.8410714285714286,
+        "accuracy": 0.76,
+        "precision": 0.7738095238095238,
+        "recall": 0.9285714285714286,
+        "f1": 0.8441558441558441
+      }
+    },
+    {
+      "model_name": "VotingClassifier (RF + GB + Logistic Regression)",
+      "cv_roc_auc_mean": 0.7785342261904761,
+      "cv_roc_auc_std": 0.035648462096976044,
+      "test_metrics": {
+        "roc_auc": 0.8408333333333334,
+        "accuracy": 0.795,
+        "precision": 0.8461538461538461,
+        "recall": 0.8642857142857143,
+        "f1": 0.8551236749116607
+      }
+    }
+  ]
+}
